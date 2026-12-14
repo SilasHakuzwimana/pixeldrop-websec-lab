@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Uploaded · PixelDrop{% endblock %}
+{% block body %}
+  <div class="hero">
+    <h1>Avatar stored ✓</h1>
+    <p class="sub">Validated, re-encoded to JPEG, and saved outside the web root
+      under a server-generated id.</p>
+  </div>
+  <div class="card">
+    <h2>✅ Stored safely</h2>
+    <p class="hint">Id: <code>{{ file_id }}</code></p>
+    <p style="margin:0 0 16px">
+      <img src="/media/{{ file_id }}" width="160"
+           style="border-radius:12px;border:1px solid var(--border)">
+    </p>
+    <a class="btn" href="/preview?file={{ file_id }}">Preview</a>
+    <a class="btn ghost" href="/media/{{ file_id }}">View image</a>
+    <a class="btn ghost" href="/">Back to home</a>
+  </div>
+{% endblock %}

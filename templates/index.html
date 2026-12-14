@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}PixelDrop (hardened){% endblock %}
+{% block body %}
+  <div class="hero">
+    <h1>Your avatar, dropped in a pixel.</h1>
+    <p class="sub">Same avatar service &mdash; upload or import an image &mdash; but
+      this is the <b>hardened</b> build from Web Security Lab 1. The attacks that
+      beat the vulnerable version are all closed here, while legitimate uploads
+      still work.</p>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ What was fixed</h2>
+    <p class="hint">The vulnerable build leaked a secret flag through an upload
+      and a URL-import feature. Each weakness is now closed at the trust boundary:</p>
+    <ul class="vlist">
+      <li class="vrow"><b>Uploads are validated by content, not metadata
+        <span class="chip">fixes CWE-434</span></b>
+        <span>Real bytes are checked with Pillow, SVG is refused, images are
+        re-encoded to a fresh JPEG (stripping any payload/EXIF), stored outside
+        the web root under a random UUID, and served with <code>nosniff</code>.</span></li>
+      <li class="vrow"><b>No template injection <span class="chip">fixes CWE-94</span></b>
+        <span>Previews render from trusted templates with autoescaping; user
+        content is passed as data, never compiled as code.</span></li>
+      <li class="vrow"><b>SSRF-safe imports <span class="chip">fixes CWE-918</span></b>
+        <span>Only <code>http</code>/<code>https</code> are allowed, the host is
+        resolved and private/loopback/link-local IPs are rejected, redirects are
+        re-validated, and the result must be a real image.</span></li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>⬆️ Upload an avatar</h2>
+      <p class="hint">JPEG / PNG / GIF / WEBP / BMP, up to 2&nbsp;MiB and 2048&nbsp;px.</p>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <label>Image file</label>
+        <input type="file" name="avatar">
+        <button class="btn" type="submit">Upload avatar</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>🔗 Import from URL</h2>
+      <p class="hint">Public <code>http(s)</code> image URLs only.</p>
+      <form action="/import" method="get">
+        <label>Image URL</label>
+        <input type="text" name="url" placeholder="https://example.com/pic.png">
+        <button class="btn" type="submit">Import avatar</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🖼️ Avatar gallery</h2>
+    <p class="hint">Stored avatars (each a re-encoded JPEG under a random id).</p>
+    {% if items %}
+    <div class="gallery">
+      {% for id in items %}
+      <div class="tile">
+        <img src="/media/{{ id }}" alt="">
+        <span class="fn">{{ id[:10] }}…</span>
+        <a href="/preview?file={{ id }}">preview →</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">No avatars yet. Upload one above.</p>
+    {% endif %}
+  </div>
+{% endblock %}

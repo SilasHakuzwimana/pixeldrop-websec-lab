@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Preview · PixelDrop{% endblock %}
+{% block body %}
+  <div class="hero">
+    <h1>Avatar preview</h1>
+    <p class="sub">The caption is rendered as escaped data &mdash; never compiled
+      as a template.</p>
+  </div>
+  <div class="card">
+    <h2>🖼️ {{ file_id[:16] }}…</h2>
+    <p class="muted">Caption:</p>
+    <div class="flow">{{ caption }}</div>
+    <p style="margin-top:16px">
+      <img src="/media/{{ file_id }}" width="160"
+           style="border-radius:12px;border:1px solid var(--border)">
+    </p>
+    <a class="btn ghost" href="/">Back to home</a>
+  </div>
+{% endblock %}

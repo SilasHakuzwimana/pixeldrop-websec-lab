@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · PixelDrop{% endblock %}
+{% block body %}
+  <div class="hero">
+    <h1>{{ code }} &mdash; request refused</h1>
+    <p class="sub">The hardened build rejected this request. That's usually the
+      point: it's a blocked attack or an invalid input.</p>
+  </div>
+  <div class="card">
+    <h2>🛡️ Why</h2>
+    <div class="flow">{{ message }}</div>
+    <a class="btn ghost" href="/">Back to home</a>
+  </div>
+{% endblock %}
