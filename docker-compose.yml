@@ -1,0 +1,39 @@
+# Optional: run PixelDrop in a container where the flag lives at /data/secret.flag
+# (the path the assignment brief assumes).
+#
+#   docker compose up vuln     # vulnerable app on http://127.0.0.1:5001
+#   docker compose up fixed    # fixed app on http://127.0.0.1:5002
+#
+# Exploit against the container (flag path is /data/secret.flag inside it):
+#   python3 exploit.py --base http://127.0.0.1:5001 --flag-path /data/secret.flag
+services:
+  base: &base
+    build: .
+    volumes:
+      - ./data:/data
+    working_dir: /app
+
+  seed:
+    <<: *base
+    command: python seed.py
+    environment:
+      - STUDENT_IDS=223001019,223004393
+      - FLAG_PATH=/data/secret.flag
+
+  vuln:
+    <<: *base
+    command: python vulnerable_upload.py
+    environment:
+      - PORT=5001
+      - HOST=0.0.0.0          # bind all interfaces INSIDE the container
+    ports:
+      - "127.0.0.1:5001:5001"  # published only to the host's localhost
+
+  fixed:
+    <<: *base
+    command: python fixed_upload.py
+    environment:
+      - PORT=5002
+      - HOST=0.0.0.0
+    ports:
+      - "127.0.0.1:5002:5002"

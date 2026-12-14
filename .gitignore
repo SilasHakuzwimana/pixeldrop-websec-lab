@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+data/secret.flag
+static/uploads/*
+data/uploads/*
+!static/uploads/.gitkeep
+!data/uploads/.gitkeep
+evidence/*.log
+
+# Windows zone metadata
+*:Zone.Identifier
