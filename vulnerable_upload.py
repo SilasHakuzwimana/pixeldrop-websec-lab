@@ -129,8 +129,8 @@ NAV = (
 FOOTER = (
     "<footer>PixelDrop &mdash; Web Security Lab 1 &nbsp;·&nbsp; "
     "intentionally vulnerable &nbsp;·&nbsp; run on localhost only &nbsp;·&nbsp; "
-    "students <code>223001019</code> (Hakuzwimana) &amp; "
-    "<code>223004393</code> (Emelyne)</footer>"
+    "students <code>223001019</code> (Silas HAKUZWIMANA) &amp; "
+    "<code>223004393</code> (Emelyne UMURERWA)</footer>"
 )
 
 

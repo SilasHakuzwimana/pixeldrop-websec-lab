@@ -14,7 +14,7 @@ SSRF) and their fixes stay front-and-centre instead of being buried in
 framework boilerplate. Pillow gives a one-line, industry-standard image
 re-encode for the fix.
 
-- **Team:** Hakuzwimana — `223001019`, Emelyne — `223004393`
+- **Team:** Silas HAKUZWIMANA — `223001019`, Emelyne UMURERWA — `223004393`
 - **Flag format:** `FLAG-223001019-223004393-<random>` (unique per instance)
 - **Flag location:** `data/secret.flag` locally (`/data/secret.flag` in Docker) —
   outside the web root, unlinked, reachable only by a working exploit.
