@@ -1,0 +1,33 @@
+== PixelDrop :: verify_exploit ==
+[*] python: /home/hakus/projects/pixel-drop/.venv/bin/python
+[*] expected flag: FLAG-223001019-79b02b2858aef91d
+
+[*] running exploit (both paths)...
+[*] PATH A: polyglot upload + SSTI preview
+    -> uploading avatar.gif (112 bytes) to /upload
+    -> GET http://127.0.0.1:5001/preview?file=avatar.gif
+[+] PATH A flag: FLAG-223001019-79b02b2858aef91d
+[*] PATH B: file:// SSRF via /import
+    -> GET http://127.0.0.1:5001/import?url=file%3A%2F%2F%2Fhome%2Fhakus%2Fprojects%2Fpixel-drop%2Fdata%2Fsecret.flag
+[+] PATH B flag: FLAG-223001019-79b02b2858aef91d
+
+[+] FLAG RETRIEVED: FLAG-223001019-79b02b2858aef91d
+
+[+] PASS: exploit retrieved the flag (FLAG-223001019-79b02b2858aef91d)
+[+] evidence written to evidence/exploit_output.txt and evidence/server_vuln.log
+== PixelDrop :: verify_fix (9-assertion matrix) ==
+big.png bytes: 4327296
+
+[*] A1..A9:
+  [PASS] A1 polyglot upload rejected, no SSTI, no flag leak
+  [PASS] A2 file:// SSRF blocked (flag not disclosed)
+  [PASS] A3 loopback http SSRF blocked (HTTP 400)
+  [PASS] A4 SVG upload rejected (HTTP 400)
+  [PASS] A5 non-image rejected despite image/* content-type (HTTP 400)
+  [PASS] A6 legit image accepted, stored under 32-hex UUID id
+  [PASS] A7 stored avatar re-encoded to JPEG (payload/EXIF stripped)
+  [PASS] A8 media response sets X-Content-Type-Options: nosniff
+  [PASS] A9 oversized upload rejected (HTTP 413)
+
+[*] result: 9 passed, 0 failed (of 9)
+[+] ALL PASS
